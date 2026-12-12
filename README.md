@@ -2,44 +2,15 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-Release **1.2.8**: code cleanup, expanded offline Mixin verification and resource pack integrity checks. See the [release notes](docs/releases/1.2.8.md).
+[Release v1.2.8](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/tag/v1.2.8) · `AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar`
+
+## Overview
 
 A client-side button styling companion for Applied Energistics 2 on **Minecraft 1.20.1 with Forge**. It gives buttons registered through AE2's widget system their own light-theme texture and readable text colors, without globally replacing Minecraft's shared button texture.
 
+Release **1.2.8**: code cleanup, expanded offline Mixin verification and resource pack integrity checks. See the [release notes](docs/releases/1.2.8.md).
+
 [Published releases](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases) · [Report an issue](https://github.com/yxchen-leo/AE2-Light-UI-Compat/issues)
-
-Current source version: **1.2.8**, paired with resource pack **1.2.8**.
-
-The vertical toolbar now has a continuous, dynamically sized background connected to the main panel. Registered full-size toolbar icons use 18×20 backgrounds, spacing 6, hover depression and keyboard focus styling. Half-size icons retain their existing renderer. Original actions and 16×16 hitboxes are preserved. Both `textures/gui/vertical_buttons_bg.png` and `textures/gui/toolbar_buttons.png` must be present in the `ae2lightuicompat` namespace to enable the feature; resource reloads re-evaluate availability.
-
-The companion pack sets the common toolbar origin to `left: 3, top: 1`. Crafting status keeps its own origin. The build and offline transformation checks pass for Forge 47.4.0 / AE2 15.4.11; no in-game visual acceptance has been performed.
-
-1.1.1 fixes shadow-free button text and state colors, shifts the CPU-list toolbar by one pixel, and wraps complete toolbar rendering to preserve AE2 Crystal Science and AE2 Lightning Tech custom icons. Applies to registered full-size 16×16 toolbar buttons. Six offline transformation checks do not replace in-game visual acceptance.
-
-1.1.2 adds semantic back arrows for AE2 and compatible addon submenus, the modern priority icon and tab frames/offsets. It fixes the wireless settings/trash entries with pack 1.1.2. Dedicated `tab_buttons.png` enables the feature; removing it restores original item icons and rendering. See [GUI audit](docs/1.1.2-GUI-audit.md) for verified paths and remaining differences.
-
-1.1.3 changes the in-game mod display name to **AE2 Light UI Compat**. The companion pack removes four invalid resource paths and uses an English display description.
-
-## v1.2.1 data compatibility
-
-The companion pack removes incompatible high-version GuideME pages and four custom-loader overrides. This JAR skips 70 unchanged optional factory loot tables from mekmm 1.1.2 only when BOTH the matching block and item are absent. Existing machines, their inventory/energy/security NBT, and modified datapack tables are left intact. Single-player uses the client installation; multiplayer requires this JAR on the server for the loot fix. It does not register new machines. See [details](docs/1.2.1-compatibility.md).
-
-## Why this mod exists
-
-When backporting newer AE2 interfaces to Minecraft 1.20.1, some controls still use Minecraft's shared button renderer. Priority adjustment buttons, such as `+1` and `+5`, can retain their original appearance even when the surrounding screen has a light theme. Replacing the shared texture in a resource pack would also change buttons elsewhere in the game.
-
-AE2 Light UI Compat marks buttons registered through AE2's widget container and gives those buttons a dedicated texture. This lets a compatible resource pack style these controls while keeping unrelated buttons in their original style.
-
-## Features and scope
-
-- Dedicated light-theme textures for supported AE2 buttons, including priority adjustment controls.
-- Modern normal/hover/disabled text colors with no shadow when the toolbar theme is present; preserves text alpha.
-- Automatic fallback to the original rendering when the dedicated texture is unavailable, including after disabling the resource pack and reloading resources.
-- GUI rendering runs on clients. The optional mekmm loot fix also runs on servers; install this JAR on a dedicated server to enable that fix there.
-
-This mod is the button compatibility component for **AE2 & Addons Texture Backport**. The separate resource pack supplies the backported GUI, item, block, and animated textures. This JAR does not bundle that resource pack or independently replace all AE2 interfaces.
-
-Add-on controls can benefit when they use AE2's widget registration system. Custom add-on renderers and independently created buttons are not automatically covered; compatibility with every add-on is not guaranteed.
 
 ## Requirements
 
@@ -53,7 +24,7 @@ Add-on controls can benefit when they use AE2's widget registration system. Cust
 
 The build and offline injection checks use **Forge 47.4.0 / AE2 15.4.11**. Fabric, NeoForge, and other Minecraft versions are not supported by this release.
 
-## Installation
+## Installation and upgrades
 
 1. Install Forge for Minecraft 1.20.1, AE2, and AE2's required dependencies, including GuideME for AE2 15.4.11.
 2. Use the locally built `AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar` from `build/libs/`.
@@ -63,7 +34,40 @@ The build and offline injection checks use **Forge 47.4.0 / AE2 15.4.11**. Fabri
 
 Without the dedicated resource-pack texture, the mod leaves button rendering unchanged. You do not need Gradle or the source files to play.
 
-## Troubleshooting
+## Features and compatibility
+
+- Dedicated light-theme textures for supported AE2 buttons, including priority adjustment controls.
+- Modern normal/hover/disabled text colors with no shadow when the toolbar theme is present; preserves text alpha.
+- Automatic fallback to the original rendering when the dedicated texture is unavailable, including after disabling the resource pack and reloading resources.
+- GUI rendering runs on clients. The optional mekmm loot fix also runs on servers; install this JAR on a dedicated server to enable that fix there.
+
+This mod is the button compatibility component for **AE2 & Addons Texture Backport**. The separate resource pack supplies the backported GUI, item, block, and animated textures. This JAR does not bundle that resource pack or independently replace all AE2 interfaces.
+
+Add-on controls can benefit when they use AE2's widget registration system. Custom add-on renderers and independently created buttons are not automatically covered; compatibility with every add-on is not guaranteed.
+
+### Why this mod exists
+
+When backporting newer AE2 interfaces to Minecraft 1.20.1, some controls still use Minecraft's shared button renderer. Priority adjustment buttons, such as `+1` and `+5`, can retain their original appearance even when the surrounding screen has a light theme. Replacing the shared texture in a resource pack would also change buttons elsewhere in the game.
+
+AE2 Light UI Compat marks buttons registered through AE2's widget container and gives those buttons a dedicated texture. This lets a compatible resource pack style these controls while keeping unrelated buttons in their original style.
+
+### v1.2.1 data compatibility
+
+The companion pack removes incompatible high-version GuideME pages and four custom-loader overrides. This JAR skips 70 unchanged optional factory loot tables from mekmm 1.1.2 only when BOTH the matching block and item are absent. Existing machines, their inventory/energy/security NBT, and modified datapack tables are left intact. Single-player uses the client installation; multiplayer requires this JAR on the server for the loot fix. It does not register new machines. See [details](docs/1.2.1-compatibility.md).
+
+### Toolbar history
+
+Version 1.1.0 introduced a 1.21.1-style vertical toolbar with a continuous, dynamically sized background connected to the main panel. Registered full-size toolbar icons use 18×20 backgrounds, spacing 6, hover depression and keyboard focus styling. Half-size icons retain their existing renderer. Original actions and 16×16 hitboxes are preserved. Both `textures/gui/vertical_buttons_bg.png` and `textures/gui/toolbar_buttons.png` must be present in the `ae2lightuicompat` namespace to enable the feature; resource reloads re-evaluate availability.
+
+The companion pack sets the common toolbar origin to `left: 3, top: 1`. Crafting status keeps its own origin. The 1.1.0 build and four offline transformation checks passed for Forge 47.4.0 / AE2 15.4.11; no in-game visual acceptance has been performed.
+
+1.1.1 fixes shadow-free button text and state colors, shifts the CPU-list toolbar by one pixel, and wraps complete toolbar rendering to preserve AE2 Crystal Science and AE2 Lightning Tech custom icons. Applies to registered full-size 16×16 toolbar buttons. Six offline transformation checks do not replace in-game visual acceptance.
+
+1.1.2 adds semantic back arrows for AE2 and compatible addon submenus, the modern priority icon and tab frames/offsets. It fixes the wireless settings/trash entries with pack 1.1.2. Dedicated `tab_buttons.png` enables the feature; removing it restores original item icons and rendering. See [GUI audit](docs/1.1.2-GUI-audit.md) for verified paths and remaining differences.
+
+1.1.3 changes the in-game mod display name to **AE2 Light UI Compat**. The companion pack removes four invalid resource paths and uses an English display description.
+
+### Troubleshooting
 
 - **Buttons still look unchanged:** confirm that the compatible pack is enabled and supplies the texture path below. Check whether a higher-priority pack overrides it, then reload resources with `F3 + T`.
 - **Only some add-on buttons change:** the mod applies to buttons registered through AE2's widget system; a custom button may use another rendering path.
@@ -71,19 +75,7 @@ Without the dedicated resource-pack texture, the mod leaves button rendering unc
 
 For a bug report, include the relevant versions, enabled resource packs and their order, the affected screen, reproduction steps, and a screenshot or relevant log excerpt. Remove personal information from logs before sharing.
 
-## For resource-pack authors
-
-Provide this file using the Minecraft 1.20.1 `widgets.png` button layout:
-
-```text
-assets/ae2lightuicompat/textures/gui/widgets.png
-```
-
-With the modern toolbar textures, text uses normal `#F2F2F2`, hover `#517497` and disabled `#413F54`, without shadows. Packs that only supply `widgets.png` retain the legacy dark-text palette (`#413F54` / `#D2D3DF`). Alpha is preserved.
-
-Since 1.0.2, the internal mod ID and texture namespace are `ae2lightuicompat`. Use resource pack 1.0.3 or newer and remove all older companion JARs before upgrading; the old ID and texture path are no longer used. These identifiers are separate from the display name, **AE2 Light UI Compat**. The Java entry point is `local.ae2lightuicompat.AE2LightUICompat`.
-
-## Build and development
+## Build and verification
 
 Use JDK 17 and set `JAVA_HOME`. This is a standard ForgeGradle project; Python is not required. The Gradle Wrapper downloads the configured Gradle version, and the project includes Java toolchain provisioning. The first build requires internet access.
 
@@ -133,14 +125,28 @@ See the [documentation index](docs/README.md) for release notes and historical v
 
 `build/`, `.gradle/`, and `run/` are generated locally and are not tracked. Build caches and logs may be removed when no build is running; keep any development worlds you need from `run/`. Release JARs are published on GitHub Releases; only the current JAR is retained locally in `build/libs/`. Earlier Python build helpers are retained in Git history.
 
-## Development disclosure and license
+## Project layout and documentation
+
+### For resource-pack authors
+
+Provide this file using the Minecraft 1.20.1 `widgets.png` button layout:
+
+```text
+assets/ae2lightuicompat/textures/gui/widgets.png
+```
+
+With the modern toolbar textures, text uses normal `#F2F2F2`, hover `#517497` and disabled `#413F54`, without shadows. Packs that only supply `widgets.png` retain the legacy dark-text palette (`#413F54` / `#D2D3DF`). Alpha is preserved.
+
+Since 1.0.2, the internal mod ID and texture namespace are `ae2lightuicompat`. Use resource pack 1.0.3 or newer and remove all older companion JARs before upgrading; the old ID and texture path are no longer used. These identifiers are separate from the display name, **AE2 Light UI Compat**. The Java entry point is `local.ae2lightuicompat.AE2LightUICompat`.
+
+### Collaboration
+
+[Initial setup, code layout and contribution scope](COLLABORATION.md) (Chinese).
+
+## License and credits
 
 The implementation, build configuration, and documentation were developed with substantial generative-AI assistance through OpenAI Codex. The project originated from user-defined requirements for a resource-pack backport. Automated checks are described above so users can distinguish them from in-game verification.
 
 The companion code is licensed under [MIT](LICENSE). Third-party tools and resource-pack textures retain their own licenses; this repository's license does not grant redistribution rights to the separate texture pack. This is an independent companion project, not an official AE2 release.
 
 Development references: [Forge 1.20.1 MDK](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html) and [SpongePowered's Forge Mixin guide](https://github.com/SpongePowered/Mixin/wiki/Mixins-on-Minecraft-Forge).
-
-## Collaboration
-
-[Initial setup, code layout and contribution scope](COLLABORATION.md) (Chinese).
