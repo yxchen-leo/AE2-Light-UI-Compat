@@ -2,7 +2,10 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-[Release v1.2.8](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/tag/v1.2.8) · `AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar`
+[![AE2 Light UI Compat release v1.2.8](https://img.shields.io/badge/Release-v1.2.8-c34b14?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/tag/v1.2.8 "AE2 Light UI Compat release v1.2.8")
+[![Download AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar](https://img.shields.io/badge/Download-JAR-08785d?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/download/v1.2.8/AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar "Download AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar")
+[![Requirements for Minecraft 1.20.1 Forge](https://img.shields.io/badge/Minecraft-1.20.1_Forge-22699a?style=flat-square)](#requirements "Requirements for Minecraft 1.20.1 Forge")
+[![Companion release · AE2 & Addons Texture Backport v1.2.8](https://img.shields.io/badge/Textures-v1.2.8-6953aa?style=flat-square)](https://github.com/yxchen-leo/AE2-Addons-Texture-Backport/releases/tag/v1.2.8 "Companion release · AE2 & Addons Texture Backport v1.2.8")
 
 ## Overview
 
@@ -12,7 +15,9 @@ For the optional mekmm loot check in multiplayer, install the JAR on the server 
 
 Release **1.2.8**: code cleanup, expanded offline Mixin verification and resource pack integrity checks. See the [release notes](docs/releases/1.2.8.md).
 
-[Published releases](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases) · [Report an issue](https://github.com/yxchen-leo/AE2-Light-UI-Compat/issues)
+[![All releases](https://img.shields.io/badge/GitHub-Releases-236886?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases "All releases")
+[![Documentation index](https://img.shields.io/badge/Docs-Index-236886?style=flat-square)](docs/README.md "Documentation index")
+[![Issues and bug reports](https://img.shields.io/badge/GitHub-Issues-565f72?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/issues "Issues and bug reports")
 
 ## Requirements
 
@@ -149,8 +154,10 @@ Since 1.0.2, the internal mod ID and texture namespace are `ae2lightuicompat`. U
 
 ## License and credits
 
+[![Code · MIT](https://img.shields.io/badge/Code-MIT-a0464b?style=flat-square)](LICENSE "Code · MIT")
+
 The implementation, build configuration, and documentation were developed with substantial generative-AI assistance through OpenAI Codex. The project originated from user-defined requirements for a resource-pack backport. Automated checks are described above so users can distinguish them from in-game verification.
 
-The companion code is licensed under [MIT](LICENSE). Third-party tools and resource-pack textures retain their own licenses; this repository's license does not grant redistribution rights to the separate texture pack. This is an independent companion project, not an official AE2 release.
+The companion code is licensed under MIT. Third-party tools and resource-pack textures retain their own licenses; this repository's license does not grant redistribution rights to the separate texture pack. This is an independent companion project, not an official AE2 release.
 
 Development references: [Forge 1.20.1 MDK](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html) and [SpongePowered's Forge Mixin guide](https://github.com/SpongePowered/Mixin/wiki/Mixins-on-Minecraft-Forge).

@@ -2,7 +2,10 @@
 
 [English](README.md) | **简体中文**
 
-[发布版本 v1.2.8](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/tag/v1.2.8) · `AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar`
+[![AE2 Light UI Compat 发布说明 v1.2.8](https://img.shields.io/badge/Release-v1.2.8-c34b14?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/tag/v1.2.8 "AE2 Light UI Compat 发布说明 v1.2.8")
+[![下载 AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar](https://img.shields.io/badge/Download-JAR-08785d?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/download/v1.2.8/AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar "下载 AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar")
+[![Minecraft 1.20.1 Forge 运行条件](https://img.shields.io/badge/Minecraft-1.20.1_Forge-22699a?style=flat-square)](#运行依赖 "Minecraft 1.20.1 Forge 运行条件")
+[![配套版本 · AE2 & Addons Texture Backport v1.2.8](https://img.shields.io/badge/Textures-v1.2.8-6953aa?style=flat-square)](https://github.com/yxchen-leo/AE2-Addons-Texture-Backport/releases/tag/v1.2.8 "配套版本 · AE2 & Addons Texture Backport v1.2.8")
 
 ## 项目概述
 
@@ -12,7 +15,9 @@
 
 已发布 **1.2.8**：整理代码、补齐离线 Mixin 验证，并加强配套资源包完整性检查。见[更新说明](docs/releases/1.2.8.md)。
 
-[已发布版本](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases) · [反馈问题](https://github.com/yxchen-leo/AE2-Light-UI-Compat/issues)
+[![全部发布版本](https://img.shields.io/badge/GitHub-Releases-236886?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases "全部发布版本")
+[![文档导航](https://img.shields.io/badge/Docs-Index-236886?style=flat-square)](docs/README.zh-CN.md "文档导航")
+[![反馈问题与查看现有议题](https://img.shields.io/badge/GitHub-Issues-565f72?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/issues "反馈问题与查看现有议题")
 
 ## 运行依赖
 
@@ -151,8 +156,10 @@ assets/ae2lightuicompat/textures/gui/widgets.png
 
 ## 许可与署名
 
+[![Code · MIT](https://img.shields.io/badge/Code-MIT-a0464b?style=flat-square)](LICENSE "Code · MIT")
+
 本项目的实现、构建配置和文档使用了 OpenAI Codex 提供的大量生成式 AI 辅助，项目起源于用户提出的材质移植适配需求。上述验证说明区分了自动化检查与实际游戏验收。
 
-适配模组代码采用 [MIT 许可证](LICENSE)。第三方工具和资源包材质遵循各自许可；本仓库的许可证不授予独立材质包的再分发权。本项目是独立适配模组，并非 AE2 官方发布。
+适配模组代码采用 MIT 许可证。第三方工具和资源包材质遵循各自许可；本仓库的许可证不授予独立材质包的再分发权。本项目是独立适配模组，并非 AE2 官方发布。
 
 开发参考：[Forge 1.20.1 MDK](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html)、[SpongePowered Forge Mixin 指南](https://github.com/SpongePowered/Mixin/wiki/Mixins-on-Minecraft-Forge)。

@@ -9,17 +9,18 @@
 
 ## 发布说明
 
-- [v1.2.8](releases/1.2.8.md)
-- [v1.2.7](releases/1.2.7.md)
-- [v1.2.6](releases/1.2.6.md)
-- [v1.2.5](releases/1.2.5.md)
-- [v1.2.4](releases/1.2.4.md)
-- [v1.2.3](releases/1.2.3.md)
-- [v1.2.2](releases/1.2.2.md)
-- [v1.2.1](releases/1.2.1.md)
-- [v1.2.0](releases/1.2.0.md)
-- [v1.1.3](releases/1.1.3.md)
-- [v1.1.2](releases/1.1.2.md)
+[![发布说明 v1.2.8](https://img.shields.io/badge/Notes-v1.2.8-c34b14?style=flat-square)](releases/1.2.8.md "发布说明 v1.2.8")
+[![发布说明 v1.2.7](https://img.shields.io/badge/Notes-v1.2.7-236886?style=flat-square)](releases/1.2.7.md "发布说明 v1.2.7")
+[![发布说明 v1.2.6](https://img.shields.io/badge/Notes-v1.2.6-236886?style=flat-square)](releases/1.2.6.md "发布说明 v1.2.6")
+[![发布说明 v1.2.5](https://img.shields.io/badge/Notes-v1.2.5-236886?style=flat-square)](releases/1.2.5.md "发布说明 v1.2.5")
+[![发布说明 v1.2.4](https://img.shields.io/badge/Notes-v1.2.4-236886?style=flat-square)](releases/1.2.4.md "发布说明 v1.2.4")
+[![发布说明 v1.2.3](https://img.shields.io/badge/Notes-v1.2.3-236886?style=flat-square)](releases/1.2.3.md "发布说明 v1.2.3")
+[![发布说明 v1.2.2](https://img.shields.io/badge/Notes-v1.2.2-236886?style=flat-square)](releases/1.2.2.md "发布说明 v1.2.2")
+[![发布说明 v1.2.1](https://img.shields.io/badge/Notes-v1.2.1-236886?style=flat-square)](releases/1.2.1.md "发布说明 v1.2.1")
+[![发布说明 v1.2.0](https://img.shields.io/badge/Notes-v1.2.0-236886?style=flat-square)](releases/1.2.0.md "发布说明 v1.2.0")
+
+[![发布说明 v1.1.3](https://img.shields.io/badge/Notes-v1.1.3-236886?style=flat-square)](releases/1.1.3.md "发布说明 v1.1.3")
+[![发布说明 v1.1.2](https://img.shields.io/badge/Notes-v1.1.2-236886?style=flat-square)](releases/1.1.2.md "发布说明 v1.1.2")
 
 ## 核对记录归档
 
