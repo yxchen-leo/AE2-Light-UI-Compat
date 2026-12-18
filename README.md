@@ -8,6 +8,8 @@
 
 A client-side button styling companion for Applied Energistics 2 on **Minecraft 1.20.1 with Forge**. It gives buttons registered through AE2's widget system their own light-theme texture and readable text colors, without globally replacing Minecraft's shared button texture.
 
+For the optional mekmm loot check in multiplayer, install the JAR on the server too. The button textures belong on the client.
+
 Release **1.2.8**: code cleanup, expanded offline Mixin verification and resource pack integrity checks. See the [release notes](docs/releases/1.2.8.md).
 
 [Published releases](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases) · [Report an issue](https://github.com/yxchen-leo/AE2-Light-UI-Compat/issues)
@@ -24,12 +26,14 @@ Release **1.2.8**: code cleanup, expanded offline Mixin verification and resourc
 
 The build and offline injection checks use **Forge 47.4.0 / AE2 15.4.11**. Fabric, NeoForge, and other Minecraft versions are not supported by this release.
 
+The 2026.12.17 modpack uses Forge 47.4.20 and AE2 15.4.12. The build versions above identify the offline test environment.
+
 ## Installation and upgrades
 
 1. Install Forge for Minecraft 1.20.1, AE2, and AE2's required dependencies, including GuideME for AE2 15.4.11.
-2. Use the locally built `AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar` from `build/libs/`.
+2. Download `AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar` from [v1.2.8](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/tag/v1.2.8). For a local build use the same file in `build/libs/`.
 3. Put the JAR in your client instance's `mods` folder.
-4. Install and enable the compatible resource pack in Minecraft's resource pack settings. The pack is distributed separately and is not included in this repository's Release assets.
+4. Enable [AE2 & Addons Texture Backport 1.2.8](https://github.com/yxchen-leo/AE2-Addons-Texture-Backport/releases/tag/v1.2.8) in the client resource pack settings. The ZIP is distributed separately.
 5. When upgrading, remove the previous companion JAR, including any old `AE2-Isolated-Light-Buttons` version. Keep only one copy installed.
 
 Without the dedicated resource-pack texture, the mod leaves button rendering unchanged. You do not need Gradle or the source files to play.
@@ -53,7 +57,7 @@ AE2 Light UI Compat marks buttons registered through AE2's widget container and 
 
 ### v1.2.1 data compatibility
 
-The companion pack removes incompatible high-version GuideME pages and four custom-loader overrides. This JAR skips 70 unchanged optional factory loot tables from mekmm 1.1.2 only when BOTH the matching block and item are absent. Existing machines, their inventory/energy/security NBT, and modified datapack tables are left intact. Single-player uses the client installation; multiplayer requires this JAR on the server for the loot fix. It does not register new machines. See [details](docs/1.2.1-compatibility.md).
+The companion pack removes incompatible GuideME pages and four custom-loader overrides. The optional server check compares loot table IDs and content hashes against [70 entries from mekmm 1.1.2](src/main/resources/compat/mekmm-1.1.2-optional-loot.json). It skips a matching table only if both the corresponding block and item are absent. Modified tables and existing machines are left alone. The number skipped depends on the loaded registries and data packs. The 2026.12.17 pack uses mekmm 1.2.1. Check the server log for that installation. See the [original compatibility tests](docs/1.2.1-compatibility.md).
 
 ### Toolbar history
 

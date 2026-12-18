@@ -8,6 +8,8 @@
 
 适用于 **Minecraft 1.20.1 / Forge** 的 AE2 客户端按钮适配模组。为通过 AE2 控件体系注册的按钮提供独立的浅色贴图和清晰的文字颜色，避免全局替换 Minecraft 通用按钮贴图。
 
+按钮材质在客户端生效。多人游戏如需启用可选的 mekmm 战利品检查，服务端也要安装本 JAR。
+
 已发布 **1.2.8**：整理代码、补齐离线 Mixin 验证，并加强配套资源包完整性检查。见[更新说明](docs/releases/1.2.8.md)。
 
 [已发布版本](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases) · [反馈问题](https://github.com/yxchen-leo/AE2-Light-UI-Compat/issues)
@@ -24,12 +26,14 @@
 
 构建和离线注入验证使用 **Forge 47.4.0 / AE2 15.4.11**。此版本不支持 Fabric、NeoForge 或其他 Minecraft 版本。
 
+2026.12.17 版整合包使用 Forge 47.4.20 和 AE2 15.4.12。上面的版本标明离线验证环境。
+
 ## 安装与升级
 
 1. 安装 Minecraft 1.20.1 对应的 Forge、AE2 及其必需依赖；AE2 15.4.11 包括 GuideME 依赖。
-2. 使用 `build/libs/` 中本地构建的 `AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar`。
+2. 从 [v1.2.8](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/tag/v1.2.8) 下载 `AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar`。自行构建时取 `build/libs/` 下的同名文件。
 3. 将 JAR 放入客户端游戏实例的 `mods` 文件夹。
-4. 单独安装配套资源包，并在游戏的资源包设置中启用。资源包不包含在本仓库的 Release 附件中。
+4. 单独下载 [AE2 及附属材质包 1.2.8](https://github.com/yxchen-leo/AE2-Addons-Texture-Backport/releases/tag/v1.2.8)，在客户端资源包设置中启用。
 5. 更新时移除旧版适配模组，包括旧名称 `AE2-Isolated-Light-Buttons` 的 JAR，只保留一个版本。
 
 如果未提供专用按钮贴图，模组会保留原来的按钮渲染。游玩时不需要 Gradle 或项目源码。
@@ -53,7 +57,7 @@
 
 ### v1.2.1 数据兼容
 
-配套资源包移除不适用的高版本 GuideME 内容与四个自定义加载器模型覆盖。本 JAR 仅在对应方块、物品均不存在，且战利品表与 mekmm 1.1.2 原件完全匹配时，跳过 70 张可选工厂表。已有机器及其物品栏、能量、权限等 NBT 和用户修改的数据包表保持原样。单人游戏安装客户端 JAR 即可；多人游戏需服务器也安装 JAR 才能修复服务端数据加载。不新增机器。详见 [核对说明](docs/1.2.1-compatibility.md)。
+配套资源包移除了不兼容的 GuideME 页面和四个自定义加载器模型覆盖。可选的服务端检查使用 [mekmm 1.1.2 的 70 条候选规则](src/main/resources/compat/mekmm-1.1.2-optional-loot.json)。仅在表 ID 与内容哈希均匹配、对应方块和物品又都未注册时跳过该表。修改过的表及已有机器保持原样。实际跳过数量取决于注册表和已加载的数据包。2026.12.17 版整合包使用 mekmm 1.2.1，具体结果请以该服务器日志为准。参见[早期兼容性验证](docs/1.2.1-compatibility.md)。
 
 ### 工具栏变更记录
 
