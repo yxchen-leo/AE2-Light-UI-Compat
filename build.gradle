@@ -81,3 +81,5 @@ tasks.register('verifyMixins', JavaExec) {
     }
 }
 tasks.named('check') { dependsOn 'verifyMixins' }
+
+apply from: 'gradle/lab-publishing.gradle'

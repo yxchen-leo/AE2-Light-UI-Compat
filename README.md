@@ -2,6 +2,8 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
+[![Forge CI](https://github.com/yxchen-leo/AE2-Light-UI-Compat/actions/workflows/forge.yml/badge.svg)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/actions/workflows/forge.yml)
+[![GitHub Packages](https://img.shields.io/badge/GitHub_Packages-Maven-0969da?style=flat-square)](docs/maven.md#english)
 [![AE2 Light UI Compat release v1.2.8](https://img.shields.io/badge/Release-v1.2.8-c34b14?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/tag/v1.2.8 "AE2 Light UI Compat release v1.2.8")
 [![Download AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar](https://img.shields.io/badge/Download-JAR-08785d?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/download/v1.2.8/AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar "Download AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar")
 [![Requirements for Minecraft 1.20.1 Forge](https://img.shields.io/badge/Minecraft-1.20.1_Forge-22699a?style=flat-square)](#requirements "Requirements for Minecraft 1.20.1 Forge")

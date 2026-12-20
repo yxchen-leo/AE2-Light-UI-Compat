@@ -1,0 +1,94 @@
+// Use the installed Forge artifact. The Java component can be a slim or named JAR.
+apply plugin: 'maven-publish'
+
+def spec = new Properties()
+file('gradle/publication.properties').withInputStream { spec.load(it) }
+def gameVersion = project.property('mod_version').toString()
+def published = providers.gradleProperty('labPublicationVersion').getOrElse(
+        spec.getProperty('version', gameVersion))
+if (!(published ==~ /[0-9][A-Za-z0-9._+-]*/) ||
+        !(published == gameVersion || published.startsWith(gameVersion + '-build.'))) {
+    throw new GradleException("Maven version ${published} does not match mod version ${gameVersion}")
+}
+def staging = providers.gradleProperty('labStagingDir').map { file(it) }
+        .orElse(layout.buildDirectory.dir('maven').map { it.asFile })
+def runtime = layout.buildDirectory.file("libs/${base.archivesName.get()}-${gameVersion}.jar")
+def remapTask = spec.getProperty('reobf', 'reobfJar')
+def extra = spec.getProperty('classifiers', '').tokenize(',')
+def repoId = spec.getProperty('repository')
+def modId = project.property('mod_id').toString()
+if (tasks.findByName('sourcesJar') == null) java.withSourcesJar()
+
+if ('dev' in extra && tasks.findByName('developmentJar') == null) {
+    tasks.register('developmentJar', Jar) {
+        group = 'build'
+        description = 'Named classes for compilation only. Do not install in Forge.'
+        archiveClassifier = 'dev'
+        from sourceSets.main.output.classesDirs
+        from('LICENSE', 'LICENSE.txt', 'NOTICE.txt')
+        preserveFileTimestamps = false
+        reproducibleFileOrder = true
+    }
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            groupId = spec.getProperty('group')
+            artifactId = spec.getProperty('artifact')
+            version = published
+            artifact(runtime) {
+                extension = 'jar'
+                builtBy providers.provider { tasks.getByName(remapTask) }
+            }
+            artifact(tasks.named('sourcesJar'))
+            if ('dev' in extra) artifact(tasks.named('developmentJar'))
+            if ('key-api' in extra) {
+                artifact(layout.buildDirectory.file("key-api/ae2lab-${gameVersion}-key-api.jar")) {
+                    extension = 'jar'
+                    classifier = 'key-api'
+                    builtBy tasks.named('prepareKeyFactoryApi')
+                }
+            }
+            if ('branch-api' in extra) artifact(tasks.named('branchApiSignatures'))
+            pom {
+                name = spec.getProperty('name')
+                description = "${spec.getProperty('name')} for Minecraft 1.20.1 Forge"
+                url = "https://github.com/${repoId}"
+                scm {
+                    url = "https://github.com/${repoId}"
+                    connection = "scm:git:https://github.com/${repoId}.git"
+                }
+                properties = ['minecraft.version': '1.20.1', 'mod.loader': 'forge',
+                              'mod.id': modId, 'mod.version': gameVersion]
+            }
+        }
+    }
+    repositories {
+        maven {
+            name = 'Staging'
+            url = staging.get().toURI()
+        }
+        maven {
+            name = 'GitHubPackages'
+            url = uri("https://maven.pkg.github.com/${repoId}")
+            credentials {
+                username = providers.environmentVariable('GITHUB_ACTOR').orNull
+                password = providers.environmentVariable('GITHUB_TOKEN').orNull
+            }
+        }
+    }
+}
+
+// Every publication, including a local integration build, must pass the mod's own checks.
+tasks.withType(PublishToMavenRepository).configureEach {
+    dependsOn 'build', remapTask
+}
+tasks.withType(PublishToMavenLocal).configureEach {
+    dependsOn 'build', remapTask
+}
+tasks.register('stageLabPublication') {
+    group = 'publishing'
+    description = 'Build, test and publish only to the staging Maven directory.'
+    dependsOn 'publishMavenJavaPublicationToStagingRepository'
+}
