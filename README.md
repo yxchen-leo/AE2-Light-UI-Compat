@@ -3,12 +3,7 @@
 **English** | [简体中文](README.zh-CN.md)
 
 [![Forge CI build status](https://github.com/yxchen-leo/AE2-Light-UI-Compat/actions/workflows/forge.yml/badge.svg?branch=main&event=push)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/actions/workflows/forge.yml?query=branch%3Amain+event%3Apush "Push builds on main")
-[![Maven version 1.2.8](https://img.shields.io/badge/Maven-1.2.8-0969da?style=flat-square)](docs/maven.md#english "GitHub Packages · io.github.yxchen-leo:ae2-light-ui-compat:1.2.8")
-[![Build and verification · JDK 17](https://img.shields.io/badge/Build_JDK-17-6953aa?style=flat-square)](#build-and-verification "Build and verification · JDK 17")<br>
 [![AE2 Light UI Compat release v1.2.8](https://img.shields.io/badge/Release-v1.2.8-c34b14?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/tag/v1.2.8 "AE2 Light UI Compat release v1.2.8")
-[![Download AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar](https://img.shields.io/badge/Download-JAR-08785d?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/download/v1.2.8/AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar "Download AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar")
-[![Requirements for Minecraft 1.20.1 Forge](https://img.shields.io/badge/Minecraft-1.20.1_Forge-22699a?style=flat-square)](#requirements "Requirements for Minecraft 1.20.1 Forge")
-[![Companion release · AE2 & Addons Texture Backport v1.2.8](https://img.shields.io/badge/Textures-v1.2.8-6953aa?style=flat-square)](https://github.com/yxchen-leo/AE2-Addons-Texture-Backport/releases/tag/v1.2.8 "Companion release · AE2 & Addons Texture Backport v1.2.8")
 
 ## Overview
 
@@ -18,11 +13,9 @@ For the optional mekmm loot check in multiplayer, install the JAR on the server 
 
 Release **1.2.8**: code cleanup, expanded offline Mixin verification and resource pack integrity checks. See the [release notes](docs/releases/1.2.8.md).
 
-[![All releases](https://img.shields.io/badge/GitHub-Releases-236886?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases "All releases")
-[![Documentation index](https://img.shields.io/badge/Docs-Index-236886?style=flat-square)](docs/README.md "Documentation index")
-[![Issues and bug reports](https://img.shields.io/badge/GitHub-Issues-565f72?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/issues "Issues and bug reports")
-
 ## Requirements
+
+[![Minecraft 1.20.1 Forge](https://img.shields.io/badge/Minecraft-1.20.1_Forge-22699a?style=flat-square)](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html "Download Forge for Minecraft 1.20.1")
 
 | Component | Supported target |
 | --- | --- |
@@ -37,6 +30,10 @@ The build and offline injection checks use **Forge 47.4.0 / AE2 15.4.11**. Fabri
 The 2026.12.17 modpack uses Forge 47.4.20 and AE2 15.4.12. The build versions above identify the offline test environment.
 
 ## Installation and upgrades
+
+[![Download AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar](https://img.shields.io/badge/Download-JAR-08785d?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/download/v1.2.8/AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar "Download AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar")
+[![Companion release · AE2 & Addons Texture Backport v1.2.8](https://img.shields.io/badge/Textures-v1.2.8-6953aa?style=flat-square)](https://github.com/yxchen-leo/AE2-Addons-Texture-Backport/releases/tag/v1.2.8 "Companion release · AE2 & Addons Texture Backport v1.2.8")
+[![All releases](https://img.shields.io/badge/GitHub-Releases-236886?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases "All releases")
 
 1. Install Forge for Minecraft 1.20.1, AE2, and AE2's required dependencies, including GuideME for AE2 15.4.11.
 2. Download `AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar` from [v1.2.8](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/tag/v1.2.8). For a local build use the same file in `build/libs/`.
@@ -89,6 +86,9 @@ For a bug report, include the relevant versions, enabled resource packs and thei
 
 ## Build and verification
 
+[![Build and verification · JDK 17](https://img.shields.io/badge/Build_JDK-17-6953aa?style=flat-square)](build.gradle "Java toolchain in the Gradle build")
+[![Maven version 1.2.8](https://img.shields.io/badge/Maven-1.2.8-0969da?style=flat-square)](docs/maven.md#english "GitHub Packages · io.github.yxchen-leo:ae2-light-ui-compat:1.2.8")
+
 Use JDK 17 and set `JAVA_HOME`. This is a standard ForgeGradle project; Python is not required. The Gradle Wrapper downloads the configured Gradle version, and the project includes Java toolchain provisioning. The first build requires internet access.
 
 Windows:
@@ -138,6 +138,9 @@ See the [documentation index](docs/README.md) for release notes and historical v
 `build/`, `.gradle/`, and `run/` are generated locally and are not tracked. Build caches and logs may be removed when no build is running; keep any development worlds you need from `run/`. Release JARs are published on GitHub Releases; only the current JAR is retained locally in `build/libs/`. Earlier Python build helpers are retained in Git history.
 
 ## Project layout and documentation
+
+[![Documentation index](https://img.shields.io/badge/Docs-Index-236886?style=flat-square)](docs/README.md "Documentation index")
+[![Issues and bug reports](https://img.shields.io/badge/GitHub-Issues-565f72?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/issues "Issues and bug reports")
 
 ### For resource-pack authors
 

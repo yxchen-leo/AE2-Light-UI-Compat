@@ -3,12 +3,7 @@
 [English](README.md) | **简体中文**
 
 [![Forge CI 构建状态](https://github.com/yxchen-leo/AE2-Light-UI-Compat/actions/workflows/forge.yml/badge.svg?branch=main&event=push)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/actions/workflows/forge.yml?query=branch%3Amain+event%3Apush "main 分支推送构建")
-[![Maven 版本 1.2.8](https://img.shields.io/badge/Maven-1.2.8-0969da?style=flat-square)](docs/maven.md#简体中文 "GitHub Packages · io.github.yxchen-leo:ae2-light-ui-compat:1.2.8")
-[![构建与验证 · JDK 17](https://img.shields.io/badge/Build_JDK-17-6953aa?style=flat-square)](#构建与验证 "构建与验证 · JDK 17")<br>
 [![AE2 Light UI Compat 发布说明 v1.2.8](https://img.shields.io/badge/Release-v1.2.8-c34b14?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/tag/v1.2.8 "AE2 Light UI Compat 发布说明 v1.2.8")
-[![下载 AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar](https://img.shields.io/badge/Download-JAR-08785d?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/download/v1.2.8/AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar "下载 AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar")
-[![Minecraft 1.20.1 Forge 运行条件](https://img.shields.io/badge/Minecraft-1.20.1_Forge-22699a?style=flat-square)](#运行依赖 "Minecraft 1.20.1 Forge 运行条件")
-[![配套版本 · AE2 & Addons Texture Backport v1.2.8](https://img.shields.io/badge/Textures-v1.2.8-6953aa?style=flat-square)](https://github.com/yxchen-leo/AE2-Addons-Texture-Backport/releases/tag/v1.2.8 "配套版本 · AE2 & Addons Texture Backport v1.2.8")
 
 ## 项目概述
 
@@ -18,11 +13,9 @@
 
 已发布 **1.2.8**：整理代码、补齐离线 Mixin 验证，并加强配套资源包完整性检查。见[更新说明](docs/releases/1.2.8.md)。
 
-[![全部发布版本](https://img.shields.io/badge/GitHub-Releases-236886?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases "全部发布版本")
-[![文档导航](https://img.shields.io/badge/Docs-Index-236886?style=flat-square)](docs/README.zh-CN.md "文档导航")
-[![反馈问题与查看现有议题](https://img.shields.io/badge/GitHub-Issues-565f72?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/issues "反馈问题与查看现有议题")
-
 ## 运行依赖
+
+[![Minecraft 1.20.1 Forge](https://img.shields.io/badge/Minecraft-1.20.1_Forge-22699a?style=flat-square)](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html "下载适用于 Minecraft 1.20.1 的 Forge")
 
 | 组件 | 支持目标 |
 | --- | --- |
@@ -37,6 +30,10 @@
 2026.12.17 版整合包使用 Forge 47.4.20 和 AE2 15.4.12。上面的版本标明离线验证环境。
 
 ## 安装与升级
+
+[![下载 AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar](https://img.shields.io/badge/Download-JAR-08785d?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/download/v1.2.8/AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar "下载 AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar")
+[![配套版本 · AE2 & Addons Texture Backport v1.2.8](https://img.shields.io/badge/Textures-v1.2.8-6953aa?style=flat-square)](https://github.com/yxchen-leo/AE2-Addons-Texture-Backport/releases/tag/v1.2.8 "配套版本 · AE2 & Addons Texture Backport v1.2.8")
+[![全部发布版本](https://img.shields.io/badge/GitHub-Releases-236886?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases "全部发布版本")
 
 1. 安装 Minecraft 1.20.1 对应的 Forge、AE2 及其必需依赖；AE2 15.4.11 包括 GuideME 依赖。
 2. 从 [v1.2.8](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/tag/v1.2.8) 下载 `AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar`。自行构建时取 `build/libs/` 下的同名文件。
@@ -91,6 +88,9 @@
 
 ## 构建与验证
 
+[![构建与验证 · JDK 17](https://img.shields.io/badge/Build_JDK-17-6953aa?style=flat-square)](build.gradle "Gradle 中的 Java 工具链配置")
+[![Maven 版本 1.2.8](https://img.shields.io/badge/Maven-1.2.8-0969da?style=flat-square)](docs/maven.md#简体中文 "GitHub Packages · io.github.yxchen-leo:ae2-light-ui-compat:1.2.8")
+
 使用 JDK 17，并设置 `JAVA_HOME`。这是标准 ForgeGradle 工程，无需 Python。Gradle Wrapper 会下载项目指定的 Gradle，工程也包含 Java 工具链自动下载配置。首次构建需要联网。
 
 Windows：
@@ -140,6 +140,9 @@ Linux/macOS：
 `build/`、`.gradle/` 和 `run/` 在本地生成，不提交到 Git。没有构建任务运行时可清理构建缓存与日志；`run/` 中需要保留的开发存档请自行留存。发布 JAR 可从 GitHub Releases 获取，本地 `build/libs/` 仅保留当前版本。早期使用的 Python 构建辅助脚本可在 Git 历史中查阅。
 
 ## 项目结构与文档
+
+[![文档导航](https://img.shields.io/badge/Docs-Index-236886?style=flat-square)](docs/README.zh-CN.md "文档导航")
+[![反馈问题与查看现有议题](https://img.shields.io/badge/GitHub-Issues-565f72?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/issues "反馈问题与查看现有议题")
 
 ### 资源包作者说明
 
