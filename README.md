@@ -2,8 +2,9 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-[![Forge CI](https://github.com/yxchen-leo/AE2-Light-UI-Compat/actions/workflows/forge.yml/badge.svg)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/actions/workflows/forge.yml)
-[![GitHub Packages](https://img.shields.io/badge/GitHub_Packages-Maven-0969da?style=flat-square)](docs/maven.md#english)
+[![Forge CI build status](https://github.com/yxchen-leo/AE2-Light-UI-Compat/actions/workflows/forge.yml/badge.svg?branch=main&event=push)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/actions/workflows/forge.yml?query=branch%3Amain+event%3Apush "Push builds on main")
+[![Maven version 1.2.8](https://img.shields.io/badge/Maven-1.2.8-0969da?style=flat-square)](docs/maven.md#english "GitHub Packages · io.github.yxchen-leo:ae2-light-ui-compat:1.2.8")
+[![Build and verification · JDK 17](https://img.shields.io/badge/Build_JDK-17-6953aa?style=flat-square)](#build-and-verification "Build and verification · JDK 17")<br>
 [![AE2 Light UI Compat release v1.2.8](https://img.shields.io/badge/Release-v1.2.8-c34b14?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/tag/v1.2.8 "AE2 Light UI Compat release v1.2.8")
 [![Download AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar](https://img.shields.io/badge/Download-JAR-08785d?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/download/v1.2.8/AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar "Download AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar")
 [![Requirements for Minecraft 1.20.1 Forge](https://img.shields.io/badge/Minecraft-1.20.1_Forge-22699a?style=flat-square)](#requirements "Requirements for Minecraft 1.20.1 Forge")
