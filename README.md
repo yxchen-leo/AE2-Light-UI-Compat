@@ -87,7 +87,9 @@ For a bug report, include the relevant versions, enabled resource packs and thei
 ## Build and verification
 
 [![Build and verification · JDK 17](https://img.shields.io/badge/Build_JDK-17-6953aa?style=flat-square)](build.gradle "Java toolchain in the Gradle build")
-[![Maven version 1.2.8](https://img.shields.io/badge/Maven-1.2.8-0969da?style=flat-square)](docs/maven.md#english "GitHub Packages · io.github.yxchen-leo:ae2-light-ui-compat:1.2.8")
+[![Maven version 1.2.8](https://img.shields.io/badge/Maven-1.2.8-0969da?style=flat-square)](docs/maven.md#english "GitHub Packages · cyx:ae2-light-ui-compat:1.2.8")
+
+The Maven coordinates are `cyx:ae2-light-ui-compat:1.2.8`.
 
 Use JDK 17 and set `JAVA_HOME`. This is a standard ForgeGradle project; Python is not required. The Gradle Wrapper downloads the configured Gradle version, and the project includes Java toolchain provisioning. The first build requires internet access.
 

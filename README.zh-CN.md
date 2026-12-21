@@ -89,7 +89,9 @@
 ## 构建与验证
 
 [![构建与验证 · JDK 17](https://img.shields.io/badge/Build_JDK-17-6953aa?style=flat-square)](build.gradle "Gradle 中的 Java 工具链配置")
-[![Maven 版本 1.2.8](https://img.shields.io/badge/Maven-1.2.8-0969da?style=flat-square)](docs/maven.md#简体中文 "GitHub Packages · io.github.yxchen-leo:ae2-light-ui-compat:1.2.8")
+[![Maven 版本 1.2.8](https://img.shields.io/badge/Maven-1.2.8-0969da?style=flat-square)](docs/maven.md#简体中文 "GitHub Packages · cyx:ae2-light-ui-compat:1.2.8")
+
+Maven 坐标为 `cyx:ae2-light-ui-compat:1.2.8`。
 
 使用 JDK 17，并设置 `JAVA_HOME`。这是标准 ForgeGradle 工程，无需 Python。Gradle Wrapper 会下载项目指定的 Gradle，工程也包含 Java 工具链自动下载配置。首次构建需要联网。
 
