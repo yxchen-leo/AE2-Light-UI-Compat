@@ -4,7 +4,7 @@
 
 ## 简体中文
 
-当前 Maven 坐标为 `cyx:ae2-light-ui-compat:1.2.8`，仓库地址为 `https://maven.pkg.github.com/yxchen-leo/AE2-Light-UI-Compat`。
+当前 Maven 坐标为 `cyx:ae2-light-ui-compat:1.2.8-build.20261222`，仓库地址为 `https://maven.pkg.github.com/yxchen-leo/AE2-Light-UI-Compat`。
 默认 JAR 用于 Forge。附加包 `sources` 仅供开发。玩家从 Releases 获取运行文件并按 README 安装所需依赖，
 无需在游戏端配置 Maven。POM 不传递编译依赖，避免把命名映射、工具和可选模组引入其他项目。
 
@@ -22,7 +22,7 @@
 
 ## English
 
-The Maven coordinates are `cyx:ae2-light-ui-compat:1.2.8` at `https://maven.pkg.github.com/yxchen-leo/AE2-Light-UI-Compat`.
+The Maven coordinates are `cyx:ae2-light-ui-compat:1.2.8-build.20261222` at `https://maven.pkg.github.com/yxchen-leo/AE2-Light-UI-Compat`.
 The default JAR is the Forge runtime. Classifiers `sources` are for developers only. Players install the
 runtime from Releases and follow the README for game dependencies. The launcher needs no Maven credentials.
 The POM excludes build-only mappings, tooling and optional mods. Declare your own compile dependencies.
