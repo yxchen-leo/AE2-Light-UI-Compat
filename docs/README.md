@@ -9,7 +9,7 @@
 
 ## Release notes
 
-[![Release notes v1.2.8](https://img.shields.io/badge/Notes-v1.2.8-c34b14?style=flat-square)](releases/1.2.8.md "Release notes v1.2.8")
+[![Release notes v1.2.9](https://img.shields.io/badge/Notes-v1.2.9-c34b14?style=flat-square)](releases/1.2.9.md "Release notes v1.2.9")
 [![Release notes v1.2.7](https://img.shields.io/badge/Notes-v1.2.7-236886?style=flat-square)](releases/1.2.7.md "Release notes v1.2.7")
 [![Release notes v1.2.6](https://img.shields.io/badge/Notes-v1.2.6-236886?style=flat-square)](releases/1.2.6.md "Release notes v1.2.6")
 [![Release notes v1.2.5](https://img.shields.io/badge/Notes-v1.2.5-236886?style=flat-square)](releases/1.2.5.md "Release notes v1.2.5")

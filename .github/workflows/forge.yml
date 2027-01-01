@@ -33,11 +33,13 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - name: Restrict releases to commits on the default branch
+      - name: Check the release tag, version order and default branch
         if: github.ref_type == 'tag'
         env:
           BRANCH: ${{ github.event.repository.default_branch }}
-        run: git merge-base --is-ancestor "$GITHUB_SHA" "origin/$BRANCH"
+        run: |
+          git merge-base --is-ancestor "$GITHUB_SHA" "origin/$BRANCH"
+          python3 .github/ci.py check-tag
       - name: Install build toolchains
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:

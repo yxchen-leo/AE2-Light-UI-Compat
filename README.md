@@ -3,7 +3,7 @@
 **English** | [简体中文](README.zh-CN.md)
 
 [![Forge CI build status](https://github.com/yxchen-leo/AE2-Light-UI-Compat/actions/workflows/forge.yml/badge.svg?branch=main&event=push)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/actions/workflows/forge.yml?query=branch%3Amain+event%3Apush "Push builds on main")
-[![AE2 Light UI Compat release v1.2.8-build.20261222](https://img.shields.io/badge/Release-v1.2.8--build.20261222-c34b14?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/tag/v1.2.8-build.20261222 "AE2 Light UI Compat release v1.2.8-build.20261222")
+[![AE2 Light UI Compat release v1.2.9](https://img.shields.io/badge/Release-v1.2.9-c34b14?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/tag/v1.2.9 "AE2 Light UI Compat release v1.2.9")
 
 ## Overview
 
@@ -11,7 +11,7 @@ A client-side button styling companion for Applied Energistics 2 on **Minecraft 
 
 For the optional mekmm loot check in multiplayer, install the JAR on the server too. The button textures belong on the client.
 
-Release **1.2.8**: code cleanup, expanded offline Mixin verification and resource pack integrity checks. See the [release notes](docs/releases/1.2.8.md).
+[Release 1.2.9](docs/releases/1.2.9.md) keeps the companion resource pack at 1.2.8.
 
 ## Requirements
 
@@ -31,12 +31,12 @@ The 2026.12.17 modpack uses Forge 47.4.20 and AE2 15.4.12. The build versions ab
 
 ## Installation and upgrades
 
-[![Download AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar](https://img.shields.io/badge/Download-JAR-08785d?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/download/v1.2.8-build.20261222/AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar "Download AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar")
+[![Download AE2-Light-UI-Compat-Forge-1.20.1-1.2.9.jar](https://img.shields.io/badge/Download-JAR-08785d?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/download/v1.2.9/AE2-Light-UI-Compat-Forge-1.20.1-1.2.9.jar "Download AE2-Light-UI-Compat-Forge-1.20.1-1.2.9.jar")
 [![Companion release · AE2 & Addons Texture Backport v1.2.8](https://img.shields.io/badge/Textures-v1.2.8-6953aa?style=flat-square)](https://github.com/yxchen-leo/AE2-Addons-Texture-Backport/releases/tag/v1.2.8 "Companion release · AE2 & Addons Texture Backport v1.2.8")
 [![All releases](https://img.shields.io/badge/GitHub-Releases-236886?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases "All releases")
 
 1. Install Forge for Minecraft 1.20.1, AE2, and AE2's required dependencies, including GuideME for AE2 15.4.11.
-2. Download `AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar` from [v1.2.8-build.20261222](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/tag/v1.2.8-build.20261222). For a local build use the same file in `build/libs/`.
+2. Download `AE2-Light-UI-Compat-Forge-1.20.1-1.2.9.jar` from [v1.2.9](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/tag/v1.2.9). For a local build use the same file in `build/libs/`.
 3. Put the JAR in your client instance's `mods` folder.
 4. Enable [AE2 & Addons Texture Backport 1.2.8](https://github.com/yxchen-leo/AE2-Addons-Texture-Backport/releases/tag/v1.2.8) in the client resource pack settings. The ZIP is distributed separately.
 5. When upgrading, remove the previous companion JAR, including any old `AE2-Isolated-Light-Buttons` version. Keep only one copy installed.
@@ -87,9 +87,9 @@ For a bug report, include the relevant versions, enabled resource packs and thei
 ## Build and verification
 
 [![Build and verification · JDK 17](https://img.shields.io/badge/Build_JDK-17-6953aa?style=flat-square)](build.gradle "Java toolchain in the Gradle build")
-[![Maven version 1.2.8-build.20261222](https://img.shields.io/badge/Maven-1.2.8--build.20261222-0969da?style=flat-square)](docs/maven.md#english "GitHub Packages · cyx:ae2-light-ui-compat:1.2.8-build.20261222")
+[![Maven version 1.2.9](https://img.shields.io/badge/Maven-1.2.9-0969da?style=flat-square)](docs/maven.md#english "GitHub Packages · cyx:ae2-light-ui-compat:1.2.9")
 
-The Maven coordinates are `cyx:ae2-light-ui-compat:1.2.8-build.20261222`.
+The Maven coordinates are `cyx:ae2-light-ui-compat:1.2.9`.
 
 Use JDK 17 and set `JAVA_HOME`. This is a standard ForgeGradle project; Python is not required. The Gradle Wrapper downloads the configured Gradle version, and the project includes Java toolchain provisioning. The first build requires internet access.
 
@@ -105,7 +105,7 @@ Linux/macOS:
 ./gradlew build
 ```
 
-The output is `build/libs/AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar`.
+The output is `build/libs/AE2-Light-UI-Compat-Forge-1.20.1-1.2.9.jar`.
 
 Import the project into IntelliJ IDEA as a Gradle project. Useful development commands:
 

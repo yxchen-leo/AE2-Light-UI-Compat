@@ -3,7 +3,7 @@
 [English](README.md) | **简体中文**
 
 [![Forge CI 构建状态](https://github.com/yxchen-leo/AE2-Light-UI-Compat/actions/workflows/forge.yml/badge.svg?branch=main&event=push)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/actions/workflows/forge.yml?query=branch%3Amain+event%3Apush "main 分支推送构建")
-[![AE2 Light UI Compat 发布说明 v1.2.8-build.20261222](https://img.shields.io/badge/Release-v1.2.8--build.20261222-c34b14?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/tag/v1.2.8-build.20261222 "AE2 Light UI Compat 发布说明 v1.2.8-build.20261222")
+[![AE2 Light UI Compat 发布说明 v1.2.9](https://img.shields.io/badge/Release-v1.2.9-c34b14?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/tag/v1.2.9 "AE2 Light UI Compat 发布说明 v1.2.9")
 
 ## 项目概述
 
@@ -11,7 +11,7 @@
 
 按钮材质在客户端生效。多人游戏如需启用可选的 mekmm 战利品检查，服务端也要安装本 JAR。
 
-已发布 **1.2.8**：整理代码、补齐离线 Mixin 验证，并加强配套资源包完整性检查。见[更新说明](docs/releases/1.2.8.md)。
+本次[更新至 1.2.9](docs/releases/1.2.9.md)，沿用配套资源包 1.2.8。
 
 ## 运行依赖
 
@@ -31,12 +31,12 @@
 
 ## 安装与升级
 
-[![下载 AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar](https://img.shields.io/badge/Download-JAR-08785d?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/download/v1.2.8-build.20261222/AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar "下载 AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar")
+[![下载 AE2-Light-UI-Compat-Forge-1.20.1-1.2.9.jar](https://img.shields.io/badge/Download-JAR-08785d?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/download/v1.2.9/AE2-Light-UI-Compat-Forge-1.20.1-1.2.9.jar "下载 AE2-Light-UI-Compat-Forge-1.20.1-1.2.9.jar")
 [![配套版本 · AE2 & Addons Texture Backport v1.2.8](https://img.shields.io/badge/Textures-v1.2.8-6953aa?style=flat-square)](https://github.com/yxchen-leo/AE2-Addons-Texture-Backport/releases/tag/v1.2.8 "配套版本 · AE2 & Addons Texture Backport v1.2.8")
 [![全部发布版本](https://img.shields.io/badge/GitHub-Releases-236886?style=flat-square)](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases "全部发布版本")
 
 1. 安装 Minecraft 1.20.1 对应的 Forge、AE2 及其必需依赖；AE2 15.4.11 包括 GuideME 依赖。
-2. 从 [v1.2.8-build.20261222](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/tag/v1.2.8-build.20261222) 下载 `AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar`。自行构建时取 `build/libs/` 下的同名文件。
+2. 从 [v1.2.9](https://github.com/yxchen-leo/AE2-Light-UI-Compat/releases/tag/v1.2.9) 下载 `AE2-Light-UI-Compat-Forge-1.20.1-1.2.9.jar`。自行构建时取 `build/libs/` 下的同名文件。
 3. 将 JAR 放入客户端游戏实例的 `mods` 文件夹。
 4. 单独下载 [AE2 及附属材质包 1.2.8](https://github.com/yxchen-leo/AE2-Addons-Texture-Backport/releases/tag/v1.2.8)，在客户端资源包设置中启用。
 5. 更新时移除旧版适配模组，包括旧名称 `AE2-Isolated-Light-Buttons` 的 JAR，只保留一个版本。
@@ -89,9 +89,9 @@
 ## 构建与验证
 
 [![构建与验证 · JDK 17](https://img.shields.io/badge/Build_JDK-17-6953aa?style=flat-square)](build.gradle "Gradle 中的 Java 工具链配置")
-[![Maven 版本 1.2.8-build.20261222](https://img.shields.io/badge/Maven-1.2.8--build.20261222-0969da?style=flat-square)](docs/maven.md#简体中文 "GitHub Packages · cyx:ae2-light-ui-compat:1.2.8-build.20261222")
+[![Maven 版本 1.2.9](https://img.shields.io/badge/Maven-1.2.9-0969da?style=flat-square)](docs/maven.md#简体中文 "GitHub Packages · cyx:ae2-light-ui-compat:1.2.9")
 
-Maven 坐标为 `cyx:ae2-light-ui-compat:1.2.8-build.20261222`。
+Maven 坐标为 `cyx:ae2-light-ui-compat:1.2.9`。
 
 使用 JDK 17，并设置 `JAVA_HOME`。这是标准 ForgeGradle 工程，无需 Python。Gradle Wrapper 会下载项目指定的 Gradle，工程也包含 Java 工具链自动下载配置。首次构建需要联网。
 
@@ -107,7 +107,7 @@ Linux/macOS：
 ./gradlew build
 ```
 
-产物位于 `build/libs/AE2-Light-UI-Compat-Forge-1.20.1-1.2.8.jar`。
+产物位于 `build/libs/AE2-Light-UI-Compat-Forge-1.20.1-1.2.9.jar`。
 
 在 IntelliJ IDEA 中按 Gradle 工程导入。常用开发命令：
 

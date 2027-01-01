@@ -32,11 +32,14 @@ spec = properties("gradle/publication.properties")
 mod = properties("gradle.properties")
 repo = spec["repository"]
 group, artifact = spec["group"], spec["artifact"]
-version = spec.get("version", mod["mod_version"])
+version = mod["mod_version"]
+version_format = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)")
+require("version" not in spec and version_format.fullmatch(version),
+        "Use a release version in gradle.properties (mod_version) only")
 tag = "v" + version
 stem = artifact + "-" + version
 classifier = ["sources"] + list(filter(None, spec.get("classifiers", "").split(",")))
-runtime = spec["base"] + "-" + mod["mod_version"] + ".jar"
+runtime = spec["base"] + "-" + version + ".jar"
 payload = Path("build/ci-payload")
 packages = payload / "packages"
 assets = payload / "assets"
@@ -60,18 +63,29 @@ def validate_jar(filename):
         return classes
 
 
+def check_release_tag():
+    require(os.environ["GITHUB_REF_NAME"] == tag, f"Expected tag {tag}")
+    # The verification job fetches full history. Older build tags share a Forge version.
+    tags = subprocess.check_output(["git", "tag", "--merged", "HEAD", "--list", "v*"], text=True)
+    current = tuple(map(int, re.findall(r"[0-9]+", version)))
+    for ref in tags.splitlines():
+        previous = ref[1:].partition("-build.")[0]
+        if ref != tag and version_format.fullmatch(previous):
+            require(current > tuple(map(int, re.findall(r"[0-9]+", previous))),
+                    f"Bump mod_version above {previous} before publishing")
+
+
 def verify():
-    require(re.fullmatch(r"[a-z0-9][a-z0-9-]*", artifact), "Invalid Maven artifact id")
-    require(re.fullmatch(r"[A-Za-z0-9_.-]+", group), "Invalid Maven group")
-    require(re.fullmatch(re.escape(mod["mod_version"]) + r"(-build\.[A-Za-z0-9.-]+)?", version),
-            "Maven version must match the mod version")
     if os.environ.get("GITHUB_REF_TYPE") == "tag":
         require(os.environ["GITHUB_REF_NAME"] == tag, f"Expected tag {tag}")
+    require(re.fullmatch(r"[a-z0-9][a-z0-9-]*", artifact), "Invalid Maven artifact id")
+    require(re.fullmatch(r"[A-Za-z0-9_.-]+", group), "Invalid Maven group")
     source = Path(sys.argv[2] if len(sys.argv) > 2 else "build/staging") / path
     require({p.name for p in source.glob("*.jar")} == set(jars), "Unexpected classifier set")
     root = ET.parse(source / pom).getroot()
     for field, value in (("groupId", group), ("artifactId", artifact), ("version", version)):
         require(root.findtext("{*}" + field) == value, f"Invalid POM {field}")
+    require(root.findtext("{*}properties/{*}mod.version") == version, "POM mod version mismatch")
     require(not root.findall(".//{*}dependency"), "Build-only dependencies in consumer POM")
     for name in jars + [pom]:
         file = source / name
@@ -221,17 +235,22 @@ def release():
     verify_payload()
     require(os.environ["GITHUB_REF_TYPE"] == "tag" and os.environ["GITHUB_REF_NAME"] == tag,
             "Releases require a version tag")
-    title = spec["name"] + " " + version
+    title = spec["name"].replace("'", "’") + " " + version
     files = sorted(assets.iterdir())
-    notes = (f"## 简体中文\n\n{title} 适用于 Minecraft 1.20.1 Forge。"
-             f"请将 `{runtime}` 放进 `mods`，移除同模组旧版本。"
-             f"请按 [项目说明](https://github.com/{repo}/tree/{tag}#readme) 安装所需依赖。"
-             "源码及开发附件仅供开发者使用。\n\n"
-             f"## English\n\n{title} targets Minecraft 1.20.1 Forge. "
-             f"Replace the previous version in `mods` with `{runtime}`. "
-             f"See the [project README](https://github.com/{repo}/tree/{tag}#readme) for dependencies. "
-             "Source and development files are for developers only.\n\n"
-             "## SHA-256\n\n```text\n" + "".join(f"{sha(f)}  {f.name}\n" for f in files) + "```\n")
+    changelog = Path("docs/releases") / (version + ".md")
+    if changelog.is_file():
+        body = changelog.read_text("utf-8").strip()
+        require("## English" in body and "## 简体中文" in body, "Both release languages are required")
+    else:
+        page = f"https://github.com/{repo}/tree/{tag}"
+        body = (f"## English\n\n{title} for Minecraft 1.20.1 Forge. "
+                f"Replace the previous JAR in `mods` with `{runtime}`. "
+                f"See the [README]({page}#readme) for dependencies.\n\n"
+                f"## 简体中文\n\n{title} 适用于 Minecraft 1.20.1 Forge。"
+                f"请在 `mods` 中用 `{runtime}` 替换旧版。"
+                f"所需依赖见[中文说明]({page}/README.zh-CN.md)。")
+    notes = (body + "\n\n## SHA-256\n\n```text\n"
+             + "".join(f"{sha(f)}  {f.name}\n" for f in files) + "```\n")
     gh("release", "create", tag, "--repo", repo, "--verify-tag", "--draft", "--title", title,
        "--notes", notes, *map(str, files))
     result = json.loads(gh("release", "view", tag, "--repo", repo, "--json", "databaseId,isDraft"))
@@ -243,4 +262,4 @@ def release():
 
 
 if __name__ == "__main__":
-    {"verify": verify, "publish": publish, "release": release}[sys.argv[1]]()
+    {"check-tag": check_release_tag, "verify": verify, "publish": publish, "release": release}[sys.argv[1]]()
